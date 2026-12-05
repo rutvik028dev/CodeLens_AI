@@ -24,7 +24,7 @@ export async function analyzeCodeController(req, res) {
       data: result,
     });
   } catch (error) {
-    console.error("Analysis failed:", error.name, error.status);
+    console.error("Gemini error details:", error.message);
 
     if (Number(error.status || error.code) === 429) {
       return res.status(429).json({
